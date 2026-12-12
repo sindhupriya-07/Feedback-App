@@ -1,0 +1,258 @@
+/* Reset & Deep Space Backdrop */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at center, #1b1429 0%, #090610 75%, #030205 100%);
+  color: #f8fafc;
+  overflow-x: hidden;
+  padding: 20px;
+  position: relative;
+}
+
+/* =========================================
+   1. SOLAR SYSTEM BACKGROUND ANIMATION
+   ========================================= */
+
+/* Glowing Sun Positioned Slightly Above-Center */
+body::before {
+  content: "";
+  position: fixed;
+  top: 46%;
+  left: 50%;
+  width: 170px;
+  height: 170px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3b0 0%, #ffb703 45%, #fb8500 80%, transparent 100%);
+  box-shadow:
+    0 0 60px rgba(255, 183, 3, 0.7),
+    0 0 130px rgba(251, 133, 0, 0.45);
+  animation: sunPulse 5s ease-in-out infinite alternate;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Orbit Ring & Rotating Blue Planet */
+body::after {
+  content: "";
+  position: fixed;
+  top: 46%;
+  left: 50%;
+  width: 470px;
+  height: 470px;
+  margin-top: -235px;
+  margin-left: -235px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 214, 102, 0.28);
+  background: radial-gradient(circle at 50% 0%, #38bdf8 0%, #0284c7 14px, transparent 15px);
+  animation: solarOrbit 16s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes sunPulse {
+  from {
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0.8;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes solarOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   2. MAIN .App CONTAINER & HIGH-CONTRAST HEADINGS
+   ========================================= */
+.App {
+  position: relative;
+  z-index: 2; /* Keeps headings & form strictly above the solar animation */
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Main Heading ("Feedback Form") — Bright & Separated from Dark Sky */
+.App > h1 {
+  font-size: 2.15rem;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: -0.4px;
+  color: #ffffff;
+  background: linear-gradient(90deg, #ffffff 0%, #fde68a 50%, #fbbf24 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.95));
+  padding: 4px 12px;
+}
+
+/* =========================================
+   3. FORM CARD & SUBMITTED THANK-YOU CARD
+   ========================================= */
+.App form,
+.App > div {
+  width: 100%;
+  background: rgba(18, 14, 28, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(253, 230, 138, 0.28);
+  border-radius: 22px;
+  padding: 32px 28px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.75);
+  animation: cardSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cardSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Thank You Heading & Submitted Feedback Text */
+.App > div h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fde68a;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.App > div p {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #f1f5f9;
+  background: rgba(255, 255, 255, 0.07);
+  border-left: 3px solid #fbbf24;
+  padding: 12px 16px;
+  border-radius: 8px;
+  word-break: break-word;
+}
+
+/* =========================================
+   4. INPUTS, TEXTAREA & PLACEHOLDER ANIMATION
+   ========================================= */
+.App label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #fde68a;
+  margin-bottom: 8px;
+}
+
+.App input,
+.App textarea {
+  width: 100%;
+  padding: 13px 15px;
+  margin-bottom: 18px;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.96rem;
+  color: #ffffff;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.App textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.App input::placeholder,
+.App textarea::placeholder {
+  color: rgba(226, 232, 240, 0.55);
+  font-style: italic;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.App input:focus::placeholder,
+.App textarea:focus::placeholder {
+  opacity: 0.2;
+  transform: translateX(8px);
+}
+
+.App input:focus,
+.App textarea:focus {
+  border-color: #fbbf24;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.2);
+}
+
+/* =========================================
+   5. ANIMATED SUBMIT BUTTON
+   ========================================= */
+.App button {
+  position: relative;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 55%, #db2777 100%);
+  background-size: 200% auto;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(234, 88, 12, 0.45);
+  transition: all 0.3s ease;
+}
+
+.App button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: left 0.6s ease;
+}
+
+.App button:hover {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(234, 88, 12, 0.65);
+}
+
+.App button:hover::before {
+  left: 130%;
+}
+
+.App button:active {
+  transform: scale(0.96);
+}
